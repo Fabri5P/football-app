@@ -1,0 +1,254 @@
+.app {
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+.main-content {
+  padding-top: 140px;  /* Cambiar de 120px a 140px */
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Sección de ligas */
+.leagues-section {
+  margin-bottom: 60px;
+}
+
+.leagues-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 20px 0;
+}
+
+.league-card {
+  background: var(--card-dark);
+  border: 2px solid rgba(0, 255, 135, 0.2);
+  border-radius: 16px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.league-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 135, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.league-card:hover::before {
+  left: 100%;
+}
+
+.league-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--bright-green);
+  box-shadow: 0 20px 40px rgba(0, 255, 135, 0.2);
+}
+
+.league-card.active {
+  border-color: var(--bright-green);
+  background: linear-gradient(135deg, var(--card-dark), rgba(26, 95, 63, 0.3));
+  box-shadow: 0 0 30px rgba(0, 255, 135, 0.3);
+}
+
+.league-card h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--bright-green);
+}
+
+.league-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Sección de equipos */
+.teams-section {
+  animation: fadeIn 0.6s ease-out 0.2s backwards;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 32px;
+  background: linear-gradient(135deg, var(--bright-green), #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--bright-green), transparent);
+  border-radius: 2px;
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 32px;
+  padding: 20px 0;
+}
+
+/* Team Card Styles */
+.team-card {
+  background: var(--card-dark);
+  border: 2px solid rgba(0, 255, 135, 0.15);
+  border-radius: 20px;
+  padding: 28px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.team-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 255, 135, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.team-card:hover::after {
+  opacity: 1;
+}
+
+.team-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  border-color: var(--bright-green);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(0, 255, 135, 0.3);
+}
+
+.team-badge-container {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+  position: relative;
+}
+
+.team-badge {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+  transition: transform 0.4s;
+}
+
+.team-card:hover .team-badge {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.team-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.team-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.team-info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  padding: 8px;
+  background: rgba(0, 255, 135, 0.05);
+  border-radius: 8px;
+}
+
+.team-info-item .label {
+  font-weight: 600;
+  color: var(--bright-green);
+  min-width: 60px;
+}
+
+/* Back button */
+.back-button {
+  background: linear-gradient(135deg, var(--pitch-green), var(--bright-green));
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-bottom: 32px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 255, 135, 0.3);
+}
+
+.back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 255, 135, 0.5);
+}
+
+.back-button:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .leagues-grid,
+  .teams-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .main-content {
+    padding-top: 100px;
+  }
+}
+
+/* Placeholder para imágenes que no cargan */
+.team-badge-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  background: linear-gradient(135deg, rgba(0, 255, 135, 0.1), rgba(26, 95, 63, 0.2));
+  border-radius: 50%;
+  border: 3px solid rgba(0, 255, 135, 0.3);
+}
+
+/* Ajuste responsive */
+@media (max-width: 768px) {
+  .main-content {
+    padding-top: 120px;  /* Menos espacio en móvil */
+  }
+}
